@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fraunces – Luxury Display Serif ─────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces[SOFT,WONK,opsz,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Bricolage Grotesque – Display headings ─────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── General Sans – Body text ─────────────────────────────────────────── */
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ── Parul Plast Premium Industrial Palette ── */
+    /* background: deep navy-charcoal */
+    --background: 0.09 0.008 240;
+    /* foreground: near-white warm */
+    --foreground: 0.96 0.005 90;
+
+    /* card: slightly lighter deep steel */
+    --card: 0.13 0.009 240;
+    --card-foreground: 0.96 0.005 90;
+
+    --popover: 0.13 0.009 240;
+    --popover-foreground: 0.96 0.005 90;
+
+    /* primary: amber-gold industrial accent */
+    --primary: 0.76 0.19 52;
+    --primary-foreground: 0.08 0.005 240;
+
+    /* secondary: mid steel grey */
+    --secondary: 0.20 0.008 240;
+    --secondary-foreground: 0.90 0.005 90;
+
+    /* muted: dark steel */
+    --muted: 0.18 0.008 240;
+    --muted-foreground: 0.58 0.010 240;
+
+    /* accent: vivid amber-gold highlight */
+    --accent: 0.76 0.19 52;
+    --accent-foreground: 0.08 0.005 240;
+
+    /* gold: subtle warm gold highlights */
+    --gold: 0.82 0.17 85;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* border: deep steel line */
+    --border: 0.22 0.010 240;
+    --input: 0.22 0.010 240;
+    --ring: 0.76 0.19 52;
+
+    /* chart */
+    --chart-1: 0.76 0.19 52;
+    --chart-2: 0.60 0.12 200;
+    --chart-3: 0.50 0.08 150;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.65 0.24 16;
+
+    /* sidebar */
+    --sidebar: 0.07 0.007 240;
+    --sidebar-foreground: 0.96 0.005 90;
+    --sidebar-primary: 0.76 0.19 52;
+    --sidebar-primary-foreground: 0.08 0.005 240;
+    --sidebar-accent: 0.18 0.008 240;
+    --sidebar-accent-foreground: 0.90 0.005 90;
+    --sidebar-border: 0.22 0.010 240;
+    --sidebar-ring: 0.76 0.19 52;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+@layer utilities {
+  /* ── Gold gradient text ──────────────────────────────────────────────── */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.76 0.19 52),
+      oklch(0.88 0.16 80)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Hero ambient glow ───────────────────────────────────────────────── */
+  .hero-bg-glow {
+    background-image: radial-gradient(
+      ellipse 70% 50% at 50% 100%,
+      oklch(0.76 0.19 52 / 0.08) 0%,
+      transparent 70%
+    );
+  }
+
+  /* ── Card hover shine (::before pseudo sweep) ────────────────────────── */
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-shine::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      oklch(1 0 0 / 0.03) 50%,
+      transparent 60%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .card-shine:hover::before {
+    transform: translateX(100%);
+  }
+
+  /* ── Industrial diagonal stripe ─────────────────────────────────────── */
+  .industrial-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      oklch(1 0 0 / 0.012) 20px,
+      oklch(1 0 0 / 0.012) 40px
+    );
+  }
+
+  /* ── Dot grid pattern overlay ────────────────────────────────────────── */
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      oklch(1 0 0 / 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+
+  /* ── Deeper section for About ─────────────────────────────────────────── */
+  .section-deep {
+    background-color: oklch(0.07 0.007 240);
+  }
+
+  /* ── Quote conversion zone ────────────────────────────────────────────── */
+  .section-conversion {
+    background-color: oklch(0.07 0.007 240);
+    background-image: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      oklch(0.76 0.19 52 / 0.08) 0%,
+      transparent 70%
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* ── Section title ───────────────────────────────────────────────────── */
+  .section-title {
+    @apply text-3xl md:text-5xl font-bold tracking-tight text-foreground;
+    font-family: "Bricolage Grotesque", sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  /* ── Overline label above section titles ─────────────────────────────── */
+  .section-overline {
+    @apply text-xs font-semibold tracking-[0.20em] uppercase text-accent mb-3 block;
+    font-family: "General Sans", sans-serif;
+  }
+
+  .section-divider {
+    @apply w-12 h-[2px] bg-accent rounded-full mb-6;
+  }
+
+  /* ── Product card category chip ─────────────────────────────────────── */
+  .product-type-chip {
+    @apply text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full border;
+  }
+
+  /* ── Nav underline animation ─────────────────────────────────────────── */
+  .nav-link-underline {
+    position: relative;
+  }
+
+  .nav-link-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: oklch(0.76 0.19 52);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+  }
+
+  .nav-link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
